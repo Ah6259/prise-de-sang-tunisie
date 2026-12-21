@@ -1,0 +1,7 @@
+/* Réglages du site (v1, 21/12/2026). WHATSAPP = numéro qui reçoit les demandes (format international sans « + », ex. 21612345678).
+   21/12/2026 (Ahmed : « mets numéro WhatsApp ») : le numéro WhatsApp commun de Clicvia (le même que les Pass). Vide = le bouton
+   affiche « pas encore ouvert » au lieu d'ouvrir WhatsApp. ZONES = gouvernorats du petit essai (§ 5 de l'étude : une seule ville d'abord). */
+window.REGLAGES = {
+  WHATSAPP: "21624321390",
+  ZONES: ["tunis", "ariana", "ben-arous", "la-manouba"]
+};

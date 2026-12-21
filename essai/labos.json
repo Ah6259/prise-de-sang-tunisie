@@ -1,0 +1,122 @@
+[
+{
+"id": "labo-essai-1",
+"nom": "Laboratoire Ennasr (fictif)",
+"lat": 36.8605,
+"lon": 10.1655,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-2",
+"nom": "Laboratoire Menzah (fictif)",
+"lat": 36.842,
+"lon": 10.18,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-3",
+"nom": "Laboratoire Lafayette (fictif)",
+"lat": 36.816,
+"lon": 10.181,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-4",
+"nom": "Laboratoire Bab Saadoun (fictif)",
+"lat": 36.807,
+"lon": 10.165,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-5",
+"nom": "Laboratoire Le Bardo (fictif)",
+"lat": 36.809,
+"lon": 10.134,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-6",
+"nom": "Laboratoire Ariana Ville (fictif)",
+"lat": 36.8625,
+"lon": 10.1956,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-7",
+"nom": "Laboratoire La Marsa (fictif)",
+"lat": 36.8782,
+"lon": 10.3247,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-8",
+"nom": "Laboratoire Ben Arous (fictif)",
+"lat": 36.7531,
+"lon": 10.2189,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-9",
+"nom": "Laboratoire Radès (fictif)",
+"lat": 36.7686,
+"lon": 10.2753,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-10",
+"nom": "Laboratoire El Mourouj (fictif)",
+"lat": 36.735,
+"lon": 10.21,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-11",
+"nom": "Laboratoire Manouba (fictif)",
+"lat": 36.808,
+"lon": 10.097,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+},
+{
+"id": "labo-essai-12",
+"nom": "Laboratoire Lac 2 (fictif)",
+"lat": 36.846,
+"lon": 10.272,
+"precision": "quartier",
+"specialites": [
+"Biologie médicale"
+]
+}
+]
