@@ -234,3 +234,20 @@ main>.ds-badge{display:block;white-space:normal;line-height:1.4}
 .ee-note{margin:var(--ds-3) 0 var(--ds-2);font-size:.9rem;color:var(--ds-doux)}
 .ee-retour{font:inherit;background:none;border:0;color:var(--ds-p);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
 .b-confirmer{width:100%;margin:4px 0 8px}
+/* 22/12 (Ahmed) : chaque partie a sa couleur (fond léger, lisible clair ET sombre) */
+main>section[aria-labelledby]{--c:#2BB3F0;padding:var(--ds-4) var(--ds-3);border-radius:var(--ds-r-lg);background:color-mix(in srgb,var(--c) 10%,transparent)}
+main>section[aria-labelledby]>h2{border-inline-start:5px solid var(--c);padding-inline-start:10px}
+main>section[aria-labelledby=t-demande]{--c:#1FA855}
+main>section[aria-labelledby=t-avis]{--c:#E0A100}
+main>section[aria-labelledby=t-faq]{--c:#8B6CF0}
+main>section[aria-labelledby]>h2{margin-top:0}
+/* 22/12 (Ahmed) : téléphone, haut de la photo coupé pour voir les 4 étapes dès l'ouverture */
+@media (max-width:900px){
+ .haut{--hp:clamp(110px,27vw,260px);background-position:0 0,center -18vw!important;margin-block:var(--ds-2) var(--ds-3);padding-bottom:var(--ds-3)}
+ main>section{margin-block:var(--ds-3)}
+ main>section[aria-labelledby]{padding:var(--ds-3)}
+ main>section[aria-labelledby]>h2{margin-bottom:var(--ds-2)}
+ .haut h1{font-size:clamp(1.35rem,5.8vw,2.2rem)}
+ .haut p{margin-bottom:var(--ds-3)}
+}
+@media (max-width:900px){[dir=rtl] .etapes li,[dir=rtl] .haut p{line-height:1.55}[dir=rtl] .etapes{gap:var(--ds-1)}}
