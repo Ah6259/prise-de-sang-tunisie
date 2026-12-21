@@ -27,7 +27,7 @@
 <meta name="theme-color" content="#0B72B5">
 <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/clicvia-ds/clicvia-ds.css?v=20261221a">
-<link rel="stylesheet" href="../assets/style.css?v=20261222d"><script defer src="../assets/clicvia-ds/theme.js?v=20261221a"></script>
+<link rel="stylesheet" href="../assets/style.css?v=20261222e"><script defer src="../assets/clicvia-ds/theme.js?v=20261221a"></script>
 <script defer src="../assets/reglages.js?v=20261221b"></script>
 <script defer src="../assets/quartiers.js?v=20261221a"></script>
 <script defer src="../assets/formulaire.js?v=20261221c"></script>
@@ -83,8 +83,9 @@
         </div>
         <div class="deux">
           <div class="ds-champ"><label for="jour">اليوم</label><input class="ds-entree" type="date" id="jour"></div>
-          <div class="ds-champ"><label for="moment">الوقت</label><select class="ds-entree" id="moment"><option>صباحا باكرا، على الريق (7-9)</option><option>الصباح (9-12)</option><option>بعد الظهر</option></select><p class="moment-aide" id="moment-aide" aria-live="polite"></p></div>
+          <div class="ds-champ"><label for="moment">الوقت</label><select class="ds-entree" id="moment"><option>صباحا باكرا، على الريق (7-9)</option><option>الصباح (9-12)</option><option>بعد الظهر</option></select></div>
         </div>
+        <p class="moment-aide" id="moment-aide" aria-live="polite"></p>
         <div class="ligne-choix"><span class="etiq">وصفة طبية</span><div class="choix"><label for="o1"><input type="radio" id="o1" name="ordo" value="oui"><span>نعم</span></label><label for="o2"><input type="radio" id="o2" name="ordo" value="non"><span>لا</span></label></div></div>
         <div class="ligne-choix"><span class="etiq">المخبر</span><div class="choix"><label for="l2"><input type="radio" id="l2" name="labo" value="proche" checked><span>الأقرب</span></label><label for="l1"><input type="radio" id="l1" name="labo" value="mien"><span>مخبري</span></label></div></div>
         <input class="ds-entree" id="labo-nom" hidden placeholder="اسم مخبرك" aria-label="اسم مخبرك">

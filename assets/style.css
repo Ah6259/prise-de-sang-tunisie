@@ -212,5 +212,5 @@ main>.ds-badge{display:block;white-space:normal;line-height:1.4}
 .partager{border:1px solid var(--ds-ligne);background:var(--ds-fond);border-radius:999px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--p-fonce,#0B72B5)}
 .partager svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .ds-pied .marque a{font-weight:600}
-.moment-aide{margin:4px 0 0;font-size:.85rem;color:var(--ds-doux)}
+.moment-aide{margin:-2px 0 6px;font-size:.85rem;color:var(--ds-doux)}
 @media (max-width:440px){.ds-entete .ds-logo .ds-aide{display:none}}
