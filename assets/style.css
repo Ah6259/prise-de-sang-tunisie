@@ -7,11 +7,11 @@ body{margin:0;background:var(--ds-fond);color:var(--ds-encre)}
 #demande-msg:empty{display:none}
 main{max-width:var(--ds-moyen);margin-inline:auto;padding:var(--ds-4)}
 .haut{position:relative;margin-block:var(--ds-3) var(--ds-4);padding:var(--ds-6) var(--ds-4) var(--ds-4);border-radius:var(--ds-r-lg);overflow:hidden;
-  background:linear-gradient(90deg,#EAF5FC 0%,#EAF5FC 50%,rgba(234,245,252,0) 64%),url(photo-accueil.webp?v=3) right center/auto 100% no-repeat,#EAF5FC}
+  background:linear-gradient(90deg,#EAF5FC 0%,#EAF5FC 50%,rgba(234,245,252,0) 64%),url(photo-accueil.webp?v=4) right center/auto 100% no-repeat,#EAF5FC}
 .haut h1{color:var(--encre-titre)}
-@media (max-width:900px){.haut{--hp:clamp(190px,50vw,400px);padding-top:var(--hp);background:linear-gradient(180deg,rgba(234,245,252,0) 0,rgba(234,245,252,.4) calc(var(--hp) - 70px),#EAF5FC var(--hp),#EAF5FC 100%),url(photo-accueil.webp?v=3) center top/100% auto no-repeat}}
-@media (prefers-color-scheme:dark){.haut{background:linear-gradient(90deg,#0B1A28 0%,#0B1A28 50%,rgba(11,26,40,0) 64%),url(photo-accueil.webp?v=3) right center/auto 100% no-repeat,#0B1A28}}
-@media (prefers-color-scheme:dark) and (max-width:900px){.haut{background:linear-gradient(180deg,rgba(11,26,40,.1) 0,rgba(11,26,40,.5) calc(var(--hp) - 70px),#0B1A28 var(--hp),#0B1A28 100%),url(photo-accueil.webp?v=3) center top/100% auto no-repeat}}
+@media (max-width:900px){.haut{--hp:clamp(190px,50vw,400px);padding-top:var(--hp);background:linear-gradient(180deg,rgba(234,245,252,0) 0,rgba(234,245,252,.4) calc(var(--hp) - 70px),#EAF5FC var(--hp),#EAF5FC 100%),url(photo-accueil.webp?v=4) center top/100% auto no-repeat}}
+@media (prefers-color-scheme:dark){.haut{background:linear-gradient(90deg,#0B1A28 0%,#0B1A28 50%,rgba(11,26,40,0) 64%),url(photo-accueil.webp?v=4) right center/auto 100% no-repeat,#0B1A28}}
+@media (prefers-color-scheme:dark) and (max-width:900px){.haut{background:linear-gradient(180deg,rgba(11,26,40,.1) 0,rgba(11,26,40,.5) calc(var(--hp) - 70px),#0B1A28 var(--hp),#0B1A28 100%),url(photo-accueil.webp?v=4) center top/100% auto no-repeat}}
 .haut p{max-width:34ch}.credit{font-size:var(--ds-t-xs)}
 .haut h1{font-size:clamp(1.45rem,6.2vw,2.4rem);line-height:1.15;margin:0 0 var(--ds-2)}
 .haut p{margin:0 0 var(--ds-4);color:var(--ds-encre);font-size:var(--ds-t-md)}
@@ -54,8 +54,8 @@ summary{cursor:pointer;font-weight:600;min-height:var(--ds-cible);display:flex;a
 .chiffre span{font-size:var(--ds-t-xs);color:var(--ds-doux)}.chiffre strong{font-size:1.15rem}
 main>.ds-badge{display:block;white-space:normal;line-height:1.4}
 @media (min-width:901px){.haut>*{max-width:540px}.haut .ds-btn--large{width:auto;min-width:320px}}
-@media (min-width:901px){[dir=rtl] .haut{background:linear-gradient(270deg,#EAF5FC 0%,#EAF5FC 50%,rgba(234,245,252,0) 64%),url(photo-accueil.webp?v=3) left center/auto 100% no-repeat,#EAF5FC}}
-@media (min-width:901px) and (prefers-color-scheme:dark){[dir=rtl] .haut{background:linear-gradient(270deg,#0B1A28 0%,#0B1A28 50%,rgba(11,26,40,0) 64%),url(photo-accueil.webp?v=3) left center/auto 100% no-repeat,#0B1A28}}
+@media (min-width:901px){[dir=rtl] .haut{background:linear-gradient(270deg,#EAF5FC 0%,#EAF5FC 50%,rgba(234,245,252,0) 64%),url(photo-accueil.webp?v=4) left center/auto 100% no-repeat,#EAF5FC}}
+@media (min-width:901px) and (prefers-color-scheme:dark){[dir=rtl] .haut{background:linear-gradient(270deg,#0B1A28 0%,#0B1A28 50%,rgba(11,26,40,0) 64%),url(photo-accueil.webp?v=4) left center/auto 100% no-repeat,#0B1A28}}
 
 /* Formulaire du client (§ 99.6, 21/12/2026) : bouton en tête qui se remplit étape par étape, choix carte / adresse */
 .avance{position:sticky;top:calc(var(--h-entete,61px) - 1px);z-index:5;background:var(--ds-surface);padding-block:var(--ds-2);display:grid;gap:4px}
