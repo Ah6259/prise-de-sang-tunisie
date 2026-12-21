@@ -8,17 +8,18 @@
 <meta name="description" content="تحاليل طبية وأخذ عينة الدم في المنزل بتونس وأريانة وبن عروس ومنوبة: ممرض يأتي إليك ويوصل العينة إلى المخبر. تحليل الدم الشامل، السكري، الغدة.">
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; form-action 'self'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://api-email.clicvia.com https://formspree.io; form-action 'self'; base-uri 'self'">
 <meta name="theme-color" content="#0B72B5">
 <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="fr" href="../">
 <link rel="alternate" hreflang="ar" href="./">
 <link rel="stylesheet" href="../assets/clicvia-ds/clicvia-ds.css?v=20261221a">
-<link rel="stylesheet" href="../assets/style.css?v=20261221y">
+<link rel="stylesheet" href="../assets/style.css?v=20261221z">
 <script defer src="../assets/reglages.js?v=20261221b"></script>
 <script defer src="../assets/quartiers.js?v=20261221a"></script>
 <script defer src="../assets/formulaire.js?v=20261221b"></script>
 <script defer src="../assets/un-seul-bouton.js?v=1"></script>
+<script defer src="../assets/avis.js?v=1"></script>
 </head>
 <body>
 <header class="ds-entete">
@@ -32,9 +33,6 @@
     <h1>موعد تحليل الدم<br>بسهولة، في منزلك</h1>
     <p>ممرض يأتي إليك ويوصل العينة إلى مخبرك.</p>
     <a class="ds-btn ds-btn--large" href="#demande">اطلب تحليل في المنزل</a>
-    <div class="raccourcis">
-      <a class="ds-btn ds-btn--2" href="https://wa.me/21624321390" rel="noopener">راسلنا على واتساب</a>
-    </div>
   </section>
 
   <section aria-labelledby="t-comment">
@@ -132,6 +130,21 @@
     <details><summary>أي تحاليل؟</summary><p>كل تحاليل مخبرك: تحليل الدم الشامل، السكر في الدم والسكري التراكمي، تحليل سيولة الدم (INR)، الغدة الدرقية، الكلى، الكوليسترول، تحليل البول.</p></details>
     <details><summary>وباقي العلاج في المنزل؟</summary><p>هذا الموقع مخصص للتحاليل. لممرض في المنزل (حقنة، ضمادة، سيروم) موقع خاص بالعلاج قريبا.</p></details>
     <details><summary>أي المدن؟</summary><p>في البداية: تونس، أريانة، بن عروس ومنوبة.</p></details>
+  </section>
+  <section class="avis" aria-labelledby="t-avis">
+    <h2 id="t-avis">رأيك</h2>
+    <form id="avis-form" class="ds-carte" novalidate>
+      <label for="avis-message">رسالتك</label>
+      <textarea class="ds-entree" id="avis-message" name="message" rows="3" maxlength="1000" placeholder="ما يعجبك، ما ينقص…"></textarea>
+      <label for="avis-email">بريدك الإلكتروني (للرد عليك)</label>
+      <input class="ds-entree" type="email" id="avis-email" name="email" autocomplete="email" maxlength="200" dir="ltr" placeholder="nom@exemple.com">
+      <input type="text" name="_gotcha" class="avis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="avis-actions">
+        <button class="ds-btn" type="submit">إرسال</button>
+        <a class="ds-btn ds-btn--2" href="https://wa.me/21624321390" rel="noopener">راسلنا على واتساب</a>
+      </div>
+      <p id="avis-etat" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </main>
 <footer class="ds-pied">

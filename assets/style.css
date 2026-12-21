@@ -193,3 +193,9 @@ main>.ds-badge{display:block;white-space:normal;line-height:1.4}
 /* 21/12 (Ahmed) : jamais deux fois la même chose sur un écran : « Comment ça marche ? » retiré des raccourcis (la partie est juste
    dessous) ; un raccourci seul prend toute la largeur */
 .raccourcis a:only-child{grid-column:1/-1}
+/* § 86.5 « Votre avis » (+ WhatsApp déplacé ici depuis le haut de page, Ahmed 21/12) */
+.avis form{display:grid;gap:6px;padding:var(--ds-3)}
+.avis label{font-weight:600;font-size:.95rem}
+.avis-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--ds-2);margin-top:4px}
+.avis-piege{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+#avis-etat{margin:0;min-height:1.4em;font-weight:600;color:var(--p-fonce)}

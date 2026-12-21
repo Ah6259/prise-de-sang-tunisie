@@ -9,18 +9,19 @@
 <!-- v1 (21/12/2026) : noindex tant qu'Ahmed n'a pas validé (SANG.DROIT, SANG.PRIX, numéro WhatsApp, nom de domaine) -->
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; form-action 'self'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://api-email.clicvia.com https://formspree.io; form-action 'self'; base-uri 'self'">
 <meta name="theme-color" content="#0B72B5">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="fr" href="./">
 <link rel="alternate" hreflang="ar" href="ar/">
 <link rel="preload" href="assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/clicvia-ds/clicvia-ds.css?v=20261221a">
-<link rel="stylesheet" href="assets/style.css?v=20261221y">
+<link rel="stylesheet" href="assets/style.css?v=20261221z">
 <script defer src="assets/reglages.js?v=20261221b"></script>
 <script defer src="assets/quartiers.js?v=20261221a"></script>
 <script defer src="assets/formulaire.js?v=20261221b"></script>
 <script defer src="assets/un-seul-bouton.js?v=1"></script>
+<script defer src="assets/avis.js?v=1"></script>
 </head>
 <body>
 <header class="ds-entete">
@@ -34,9 +35,6 @@
     <h1>Prise de sang à domicile :<br>rendez-vous facile</h1>
     <p>Tahlil : un infirmier vient chez vous et dépose le tube à votre laboratoire.</p>
     <a class="ds-btn ds-btn--large" href="#demande">Demander tahlil à domicile</a>
-    <div class="raccourcis">
-      <a class="ds-btn ds-btn--2" href="https://wa.me/21624321390" rel="noopener">Écrire sur WhatsApp</a>
-    </div>
   </section>
 
   <section aria-labelledby="t-comment">
@@ -134,6 +132,21 @@
     <details><summary>Quelles analyses ?</summary><p>Toutes celles de votre laboratoire : bilan sanguin complet (NFS), glycémie et HbA1c pour le diabète, INR pour les anticoagulants, thyroïde, rein, cholestérol, analyses d'urine. En derja on dit simplement « tahlil ».</p></details>
     <details><summary>Et les autres soins à domicile ?</summary><p>Ce site est fait pour les analyses. Pour un infirmier à domicile (piqûre, pansement, perfusion), un site dédié aux soins arrive bientôt.</p></details>
     <details><summary>Quelles villes ?</summary><p>Pour commencer : Tunis, Ariana, Ben Arous et Manouba.</p></details>
+  </section>
+  <section class="avis" aria-labelledby="t-avis">
+    <h2 id="t-avis">Votre avis</h2>
+    <form id="avis-form" class="ds-carte" novalidate>
+      <label for="avis-message">Votre message</label>
+      <textarea class="ds-entree" id="avis-message" name="message" rows="3" maxlength="1000" placeholder="Ce qui vous plaît, ce qui manque…"></textarea>
+      <label for="avis-email">Votre e-mail (pour vous répondre)</label>
+      <input class="ds-entree" type="email" id="avis-email" name="email" autocomplete="email" maxlength="200" dir="ltr" placeholder="nom@exemple.com">
+      <input type="text" name="_gotcha" class="avis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="avis-actions">
+        <button class="ds-btn" type="submit">Envoyer</button>
+        <a class="ds-btn ds-btn--2" href="https://wa.me/21624321390" rel="noopener">Écrire sur WhatsApp</a>
+      </div>
+      <p id="avis-etat" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </main>
 <footer class="ds-pied">
