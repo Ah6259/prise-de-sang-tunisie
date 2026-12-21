@@ -190,3 +190,6 @@ main>.ds-badge{display:block;white-space:normal;line-height:1.4}
 /* 21/12 (Ahmed) : jamais deux boutons « Demander » sur le même écran (assets/un-seul-bouton.js) */
 .avance,.avance-bas{transition:opacity .15s}
 .cache-un{visibility:hidden;opacity:0}
+/* 21/12 (Ahmed) : jamais deux fois la même chose sur un écran : « Comment ça marche ? » retiré des raccourcis (la partie est juste
+   dessous) ; un raccourci seul prend toute la largeur */
+.raccourcis a:only-child{grid-column:1/-1}
