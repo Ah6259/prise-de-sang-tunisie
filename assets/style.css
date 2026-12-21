@@ -217,3 +217,20 @@ main>.ds-badge{display:block;white-space:normal;line-height:1.4}
 .video-page{text-align:center}
 .video-lecteur{width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;display:block;margin:var(--ds-3) auto}
 .video-texte{max-width:36em;margin:0 auto var(--ds-3);color:var(--ds-doux)}
+/* § 99.11 écran « dernière étape » après Demander (formulaire.js ecranEnvoi) */
+.ecran-envoi{display:none}
+.envoi-ouvert body>*:not(.ecran-envoi):not(.ds-entete){display:none!important}
+.envoi-ouvert .ecran-envoi{display:block;padding:var(--ds-4) var(--ds-3) var(--ds-5)}
+.ee-boite{max-width:520px;margin:0 auto;text-align:center}
+.ee-ok{width:64px;height:64px;margin:0 auto var(--ds-2);border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:800;background:var(--ds-p-clair);color:var(--ds-p)}
+.ee-boite h1{font-size:1.6rem;line-height:1.25;margin:0 0 6px;outline:0}
+.ee-sous{margin:0 0 var(--ds-3);color:var(--ds-doux)}
+.ee-etapes{list-style:none;padding:0;margin:0 0 var(--ds-3);display:grid;gap:10px;text-align:start}
+.ee-etapes li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--ds-surface);border:1px solid var(--ds-ligne);line-height:1.4}
+.ee-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--ds-p);color:var(--sur-p)}
+.ee-wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:#1FA855;color:#fff;font-weight:800;font-size:1.1rem;text-decoration:none}
+.ee-wa:hover{background:#168A45}
+.ee-compte{margin:10px 0 0;font-weight:600;min-height:1.5em}
+.ee-note{margin:var(--ds-3) 0 var(--ds-2);font-size:.9rem;color:var(--ds-doux)}
+.ee-retour{font:inherit;background:none;border:0;color:var(--ds-p);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
+.b-confirmer{width:100%;margin:4px 0 8px}

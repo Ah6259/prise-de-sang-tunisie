@@ -14,7 +14,7 @@
     etapes: ["1. الاسم والهاتف", "2. معلومات التحليل", "3. المكان (خريطة أو عنوان)"], manque: "ينقص: ", pret: "كل شيء جاهز: اضغط على الزر.",
     b0: "املأ الخطوات لأخذ موعد", bN: function (r, n) { return "بقيت " + r + " " + (r > 1 ? "خطوات" : "خطوة") + " (" + n + "/3)"; }, bOk: "✓ اطلب تحليل في المنزل",
     dAbord: "املأ أولا: ", charge: "جاري تحميل الخريطة…", touche: "اضغط على الخريطة في مكان أخذ العينة.", cherche: "جاري البحث عن موقعك…",
-    reseau: "جاري البحث عن موقعك (واي فاي، شبكة)…", ok: "✓ تم تحديد الموقع. يمكنك تحريك الدبوس.", hors: "هذا المكان خارج تونس: اضغط على الخريطة في مكان أخذ العينة.",
+    reseau: "جاري البحث عن موقعك (واي فاي، شبكة)…", ok: "✓ تم تأكيد المكان. يمكنك تحريك الدبوس.", aConfirmer: "هل الدبوس على عمارتك بالضبط؟ إن لم يكن، حركه أو اضغط على المكان الصحيح.", approx: function (m) { return "⚠ الموقع تقريبي (± " + m + " م). حرك الدبوس إلى عمارتك أو اضغط على المكان الصحيح."; }, confirmer: "✓ نعم، الدبوس على عمارتي", affine: "جاري تحسين الدقة…", confirme: "أكدها المريض", hors: "هذا المكان خارج تونس: اضغط على الخريطة في مكان أخذ العينة.",
     refuse: "لم نجد موقعك (الموقع مرفوض لهذا الموقع). الأسهل: اكتب عنوانك بالزر الأزرق، أو اضغط على الخريطة.",
     eteint: "لم نجد موقعك (تحديد الموقع في الهاتف مطفأ؟). الأسهل: اكتب عنوانك بالزر الأزرق، أو اضغط على الخريطة.",
     commentAutoriser: "كيف أسمح بموقعي؟", reessayer: "أعد المحاولة", jeNeTrouvePas: "لم أجد: أكتب عنواني", aLaPlace: "أكتب عنواني بدلا من ذلك",
@@ -22,12 +22,16 @@
     titre: "طلب تحليل في المنزل", nom: "الاسم", tel: "الهاتف", freq: "التحليل يتكرر", jour: "اليوم", moment: "الوقت", ordo: "وصفة طبية",
     labo: "المخبر", proche: "الأقرب", adresse: "العنوان", position: "الموقع (GPS)", precision: "العمارة، الطابق", rappel: "تذكير قبل التحليل القادم",
     oui: "نعم (أرسل صورتها هنا)", non: "لا", merci: function (n) { return "شكرا " + n + "! طلبك جاهز في واتساب: اضغط «إرسال». ممرض يتصل بك في غضون 15 دقيقة لتأكيد موعد زيارته."; },
-    pasOuvert: "الخدمة لم تفتح بعد. عد قريبا.", waLien: "لم يفتح واتساب؟ اضغط هنا"
+    pasOuvert: "الخدمة لم تفتح بعد. عد قريبا.", waLien: "لم يفتح واتساب؟ اضغط هنا",
+    eTitre: function (n) { return "شكرا " + n + "! بقيت خطوة واحدة"; }, eSous: "أرسل رسالة واتساب الجاهزة لكي يصلنا طلبك.",
+    eEtapes: ["واتساب يفتح وحده بعد ثوان، والرسالة مكتوبة مسبقا.", "اضغط على السهم الأخضر «إرسال» أسفل الشاشة.", "ممرض يتصل بك في غضون 15 دقيقة لتأكيد موعد زيارته."],
+    eBouton: "فتح واتساب الآن", eCompte: function (s) { return "يفتح واتساب بعد " + s + " ث…"; }, eOuvert: "إذا لم يفتح واتساب، اضغط على الزر الأخضر.",
+    eRetour: "تعديل طلبي", eNote: "بدون إرسال الرسالة لا يصلنا شيء: الموقع لا يحفظ طلبك."
   } : {
     etapes: ["1. nom et téléphone (8 chiffres)", "2. votre analyse", "3. où (carte ou adresse)"], manque: "Il manque : ", pret: "Tout est rempli : appuyez sur le bouton.",
     b0: "Remplissez les étapes pour prendre rendez-vous", bN: function (r, n) { return "Encore " + r + " étape" + (r > 1 ? "s" : "") + " à remplir (" + n + "/3)"; }, bOk: "✓ Demander tahlil à domicile",
     dAbord: "Remplissez d'abord : ", charge: "Chargement de la carte…", touche: "Touchez la carte à l'endroit de la prise de sang.", cherche: "Recherche de votre position GPS…",
-    reseau: "Recherche de votre position (Wi-Fi, réseau)…", ok: "✓ Position choisie. Vous pouvez encore déplacer l'épingle.", hors: "Cet endroit est hors de Tunisie : touchez la carte à l'endroit de la prise de sang.",
+    reseau: "Recherche de votre position (Wi-Fi, réseau)…", ok: "✓ Position confirmée. Vous pouvez encore déplacer l'épingle.", aConfirmer: "L'épingle est-elle exactement sur votre immeuble ? Sinon, déplacez-la ou touchez le bon endroit.", approx: function (m) { return "⚠ Position approximative (± " + m + " m). Déplacez l'épingle sur votre immeuble ou touchez le bon endroit."; }, confirmer: "✓ Oui, l'épingle est sur mon immeuble", affine: "Précision en cours d'amélioration…", confirme: "confirmée par le patient", hors: "Cet endroit est hors de Tunisie : touchez la carte à l'endroit de la prise de sang.",
     refuse: "Position non trouvée (localisation refusée pour ce site). Le plus simple : écrivez votre adresse avec le bouton bleu, ou touchez la carte.",
     eteint: "Position non trouvée (localisation du téléphone éteinte ?). Le plus simple : écrivez votre adresse avec le bouton bleu, ou touchez la carte.",
     commentAutoriser: "Comment autoriser ma position ?", reessayer: "Réessayer le GPS", jeNeTrouvePas: "Je ne trouve pas : écrire mon adresse", aLaPlace: "Écrire mon adresse à la place",
@@ -35,7 +39,11 @@
     titre: "Demande de prise de sang à domicile (tahlil)", nom: "Nom", tel: "Téléphone", freq: "Analyse", jour: "Jour", moment: "Moment", ordo: "Ordonnance",
     labo: "Laboratoire", proche: "le plus proche", adresse: "Adresse", position: "Position GPS", precision: "Immeuble, étage", rappel: "rappel avant la prochaine",
     oui: "oui (je l'envoie en photo ici)", non: "non", merci: function (n) { return "Merci, " + n + " ! Votre demande est prête dans WhatsApp : appuyez sur « Envoyer ». Un infirmier vous appelle dans les 15 minutes pour confirmer son passage."; },
-    pasOuvert: "Le service n'est pas encore ouvert. Revenez bientôt.", waLien: "WhatsApp ne s'est pas ouvert ? Appuyez ici"
+    pasOuvert: "Le service n'est pas encore ouvert. Revenez bientôt.", waLien: "WhatsApp ne s'est pas ouvert ? Appuyez ici",
+    eTitre: function (n) { return "Merci, " + n + " ! Plus qu'une étape"; }, eSous: "Envoyez le message WhatsApp déjà prêt pour que votre demande nous arrive.",
+    eEtapes: ["WhatsApp s'ouvre tout seul dans quelques secondes, avec le message déjà écrit.", "Appuyez sur la flèche verte « Envoyer », en bas à droite.", "Un infirmier vous appelle dans les 15 minutes pour confirmer son passage."],
+    eBouton: "Ouvrir WhatsApp maintenant", eCompte: function (s) { return "WhatsApp s'ouvre dans " + s + " s…"; }, eOuvert: "WhatsApp ne s'est pas ouvert ? Appuyez sur le bouton vert.",
+    eRetour: "Modifier ma demande", eNote: "Sans l'envoi du message, nous ne recevons rien : le site n'enregistre pas votre demande."
   };
 
   // ---------- quartiers ----------
@@ -51,6 +59,9 @@
 
   // ---------- étape 3 : carte ou adresse ----------
   var mode = "", posCarte = null, carte = null, epingle = null, chargement = null, gpsRefuse = false;
+  // § 99.12 (Ahmed 22/12/2026, GPS faux au test) : position GPS = PROPOSITION ; l'étape 3 n'est faite qu'après « Oui, c'est mon immeuble »
+  // ou une épingle posée/déplacée par le patient. Précision affichée (cercle) et envoyée au pro ; jamais une vieille position en cache.
+  var confirme = false, precisionM = null, cercle = null, veille = null;
   function chargerLeaflet() {
     if (window.L && window.L.map) return Promise.resolve(window.L);
     if (!chargement) chargement = new Promise(function (ok, ko) {
@@ -74,13 +85,33 @@
   $("c-adresse").addEventListener("click", function () { choisir("adresse"); });
   $("vers-adresse").addEventListener("click", function () { choisir("adresse"); });
   $("vers-carte").addEventListener("click", function () { choisir("carte"); });
-  function poser(la, lo, centrer) {
+  function boutonConfirmer() {
+    var b = $("b-confirmer");
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "b-confirmer"; b.className = "ds-btn b-confirmer";
+      b.textContent = T.confirmer; $("carte-etat").insertAdjacentElement("afterend", b);
+      b.addEventListener("click", function () { confirme = true; arreterVeille(); b.hidden = true; etat(T.ok); progres(); }); }
+    return b;
+  }
+  function arreterVeille() { if (veille !== null && navigator.geolocation) navigator.geolocation.clearWatch(veille); veille = null; }
+  // acc (mètres) = position venue du GPS, à confirmer ; sans acc = épingle posée ou déplacée par le patient = confirmée
+  function poser(la, lo, centrer, acc) {
     if (!(la > 30 && la < 37.6 && lo > 7.4 && lo < 11.7)) { etat(T.hors); return; }
     posCarte = { lat: +la.toFixed(5), lon: +lo.toFixed(5) };
     if (!epingle) { epingle = L.marker([la, lo], { draggable: true }).addTo(carte); epingle.on("dragend", function () { var x = epingle.getLatLng(); poser(x.lat, x.lng); }); }
     else epingle.setLatLng([la, lo]);
-    if (centrer) carte.setView([la, lo], 17);
-    etat(T.ok); progres();
+    if (acc) {
+      confirme = false; precisionM = Math.max(5, Math.round(acc));
+      if (cercle) cercle.setLatLng([la, lo]).setRadius(precisionM); else cercle = L.circle([la, lo], { radius: precisionM, weight: 1, fillOpacity: .12 }).addTo(carte);
+      if (centrer) { if (precisionM > 60) carte.fitBounds(cercle.getBounds(), { maxZoom: 18 }); else carte.setView([la, lo], 18); }
+      etat(precisionM > 50 ? T.approx(precisionM) : T.aConfirmer); boutonConfirmer().hidden = false;
+    } else {
+      confirme = true; precisionM = null; arreterVeille();
+      if (cercle) { carte.removeLayer(cercle); cercle = null; }
+      if (centrer) carte.setView([la, lo], 18);
+      if ($("b-confirmer")) $("b-confirmer").hidden = true;
+      etat(T.ok);
+    }
+    progres();
   }
   function ouvrirCarte() {
     if (carte) { carte.invalidateSize(); return Promise.resolve(); }
@@ -96,12 +127,24 @@
   function gps() {
     if (!carte || posCarte || !window.isSecureContext || !navigator.geolocation) return;
     etat(T.cherche);
-    var ok = function (p) { poser(p.coords.latitude, p.coords.longitude, true); };
-    navigator.geolocation.getCurrentPosition(ok, function (e1) {
-      if (e1.code === 1) return refus(e1);
-      etat(T.reseau);
-      navigator.geolocation.getCurrentPosition(ok, refus, { enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 });
-    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    // on écoute le GPS jusqu'à 20 s et on garde la MEILLEURE lecture (la première est souvent celle du réseau, fausse de plusieurs centaines de m)
+    var meilleure = null, fin = Date.now() + 20000;
+    var ok = function (p) {
+      if (confirme) return arreterVeille();
+      var a = p.coords.accuracy || 999;
+      if (meilleure && a >= meilleure) return;
+      var premiere = meilleure === null; meilleure = a;
+      poser(p.coords.latitude, p.coords.longitude, true, a);
+      if (a <= 20 || Date.now() > fin) arreterVeille(); else if (!premiere || a > 50) $("carte-etat").textContent += " " + T.affine;
+    };
+    arreterVeille();
+    veille = navigator.geolocation.watchPosition(ok, function (e1) {
+      if (e1.code === 1) { arreterVeille(); return refus(e1); }
+      if (meilleure !== null) return;
+      arreterVeille(); etat(T.reseau);
+      navigator.geolocation.getCurrentPosition(ok, refus, { enableHighAccuracy: false, timeout: 20000, maximumAge: 0 });
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    setTimeout(arreterVeille, 20000);
   }
   function refus(e) {
     etat(e.code === 1 ? T.refuse : T.eteint);
@@ -109,7 +152,7 @@
     $("b-gps").textContent = gpsRefuse ? T.commentAutoriser : T.reessayer; $("b-gps").hidden = false;
     $("vers-adresse").textContent = T.jeNeTrouvePas; $("vers-adresse").classList.add("en-avant");
   }
-  $("b-gps").addEventListener("click", function () { if (gpsRefuse) { $("aide-gps").hidden = !$("aide-gps").hidden; return; } posCarte = null; gps(); });
+  $("b-gps").addEventListener("click", function () { if (gpsRefuse) { $("aide-gps").hidden = !$("aide-gps").hidden; return; } posCarte = null; confirme = false; gps(); });
   function verifierAutorisation() {
     if (!gpsRefuse || mode !== "carte" || posCarte || !navigator.permissions) return;
     navigator.permissions.query({ name: "geolocation" }).then(function (st) { if (st.state !== "denied") { gpsRefuse = false; $("aide-gps").hidden = true; gps(); } }, function () {});
@@ -122,7 +165,7 @@
   function etapes() {
     var e1 = $("nom").value.trim().length >= 2 && $("tel").value.replace(/\D/g, "").length === 8;
     var e2 = !!$("freq").value && !!($("jour") ? $("jour").value : 1) && !!choixRadio("ordo") && (choixRadio("labo") !== "mien" || $("labo-nom").value.trim().length >= 2);
-    var e3 = mode === "carte" ? !!posCarte : mode === "adresse" && $("adresse").value.trim().length >= 4;
+    var e3 = mode === "carte" ? !!posCarte && confirme : mode === "adresse" && $("adresse").value.trim().length >= 4;
     return [e1, e2, e3];
   }
   var ORDRE = ["e1", "e2", "e3"];
@@ -137,7 +180,7 @@
       b.setAttribute("aria-disabled", String(n < 3)); b.classList.toggle("pret", n === 3);
       b.querySelector(".envoyer-txt").textContent = n === 3 ? T.bOk : n === 0 ? T.b0 : T.bN(3 - n, n);
     });
-    $("avance-etat").textContent = n === 3 ? T.pret : T.manque + T.etapes.filter(function (x, k) { return !e[k]; }).join(ar ? "، " : ", ") + ".";
+    $("avance-etat").textContent = n === 3 ? T.pret : T.manque + T.etapes.map(function (x, k) { return k === 2 && mode === "carte" && posCarte && !confirme ? "3. " + T.confirmer.replace(/^✓\s*/, "") : x; }).filter(function (x, k) { return !e[k]; }).join(ar ? "، " : ", ") + ".";
     $("rappel-info").hidden = !$("freq").value || $("freq").value === "une-fois";
     $("labo-nom").hidden = choixRadio("labo") !== "mien";
   }
@@ -174,17 +217,40 @@
       $("jour") ? T.jour + " : " + $("jour").value + " — " + texteSel("moment") : "",
       T.ordo + " : " + (choixRadio("ordo") === "oui" ? T.oui : T.non),
       T.labo + " : " + (choixRadio("labo") === "mien" ? $("labo-nom").value.trim() : T.proche),
-      mode === "carte" ? T.position + " : https://maps.google.com/?q=" + posCarte.lat + "," + posCarte.lon : T.adresse + " : " + $("adresse").value.trim() + ", " + (q ? (ar ? q[1] : q[0]) : "") + ", " + nomG(g),
+      mode === "carte" ? T.position + " : https://maps.google.com/?q=" + posCarte.lat + "," + posCarte.lon + " (" + (precisionM ? "± " + precisionM + " m, " : "") + T.confirme + ")" : T.adresse + " : " + $("adresse").value.trim() + ", " + (q ? (ar ? q[1] : q[0]) : "") + ", " + nomG(g),
       mode === "carte" && $("precision").value.trim() ? T.precision + " : " + $("precision").value.trim() : ""
     ].filter(Boolean).join("\n");
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "bouton/demande-whatsapp", title: "Demande WhatsApp", event: true });
     var msg = $("demande-msg");
     if (!R.WHATSAPP) { msg.textContent = T.pasOuvert; return; }
     var url = "https://wa.me/" + R.WHATSAPP + "?text=" + encodeURIComponent(lignes);
-    msg.textContent = T.merci($("nom").value.trim());
-    var a = document.createElement("a"); a.href = url; a.textContent = T.waLien; a.rel = "noopener"; a.className = "lien-wa";
-    msg.appendChild(document.createElement("br")); msg.appendChild(a);
-    msg.scrollIntoView({ behavior: "smooth", block: "center" });
-    setTimeout(function () { location.href = url; }, 900);
+    ecranEnvoi(url, $("nom").value.trim());
   });
+
+  // § 99.11 (Ahmed 22/12/2026) : après « Demander », un ÉCRAN À PART avec seulement la suite : WhatsApp expliqué en 3 étapes
+  // et ouvert tout seul (compte à rebours), gros bouton vert de secours, retour possible au formulaire (rien n'est effacé).
+  var ICO_WA = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+  var minuteur = null;
+  function ecranEnvoi(url, nom) {
+    var e = $("ecran-envoi");
+    if (!e) { e = document.createElement("section"); e.id = "ecran-envoi"; e.className = "ecran-envoi"; e.setAttribute("aria-live", "polite"); document.body.appendChild(e); }
+    e.innerHTML = '<div class="ee-boite"><div class="ee-ok" aria-hidden="true">✓</div><h1 tabindex="-1"></h1><p class="ee-sous"></p><ol class="ee-etapes"></ol>' +
+      '<a class="ee-wa" rel="noopener">' + ICO_WA + '<span></span></a><p class="ee-compte"></p><p class="ee-note"></p>' +
+      '<button type="button" class="ee-retour"></button></div>';
+    e.querySelector("h1").textContent = T.eTitre(nom); e.querySelector(".ee-sous").textContent = T.eSous;
+    T.eEtapes.forEach(function (t, i) { var li = document.createElement("li"); li.innerHTML = '<span class="ee-n">' + (i + 1) + "</span>"; li.appendChild(document.createTextNode(t)); e.querySelector(".ee-etapes").appendChild(li); });
+    var wa = e.querySelector(".ee-wa"); wa.href = url; wa.querySelector("span").textContent = T.eBouton;
+    wa.setAttribute("data-goatcounter-click", "bouton/whatsapp-ecran");
+    e.querySelector(".ee-note").textContent = T.eNote; e.querySelector(".ee-retour").textContent = T.eRetour;
+    document.documentElement.classList.add("envoi-ouvert"); window.scrollTo(0, 0); e.querySelector("h1").focus({ preventScroll: true });
+    try { history.pushState({ envoi: 1 }, ""); } catch (x) {}
+    var compte = e.querySelector(".ee-compte"), s = 4;
+    clearInterval(minuteur);
+    (function tic() { compte.textContent = T.eCompte(s); })();
+    minuteur = setInterval(function () { s--; if (s > 0) { compte.textContent = T.eCompte(s); return; }
+      clearInterval(minuteur); compte.textContent = T.eOuvert; location.href = url; }, 1000);
+    e.querySelector(".ee-retour").onclick = function () { fermerEnvoi(); try { history.back(); } catch (x) {} };
+  }
+  function fermerEnvoi() { clearInterval(minuteur); document.documentElement.classList.remove("envoi-ouvert"); var b = $("envoyer"); if (b) b.scrollIntoView({ block: "center" }); }
+  window.addEventListener("popstate", function () { if (document.documentElement.classList.contains("envoi-ouvert")) fermerEnvoi(); });
 })();
