@@ -12,7 +12,7 @@
   var BASE = f.dataset.base || "";   // chemin vers assets/ (« ../ » sur la page arabe)
   var T = ar ? {
     etapes: ["1. الاسم والهاتف", "2. معلومات التحليل", "3. المكان (خريطة أو عنوان)"], manque: "ينقص: ", pret: "كل شيء جاهز: اضغط على الزر.",
-    b0: "املأ الخطوات الثلاث (0/3)", bN: function (r, n) { return "بقيت " + r + " " + (r > 1 ? "خطوات" : "خطوة") + " (" + n + "/3)"; }, bOk: "✓ اطلب تحليل في المنزل",
+    b0: "املأ الخطوات لأخذ موعد", bN: function (r, n) { return "بقيت " + r + " " + (r > 1 ? "خطوات" : "خطوة") + " (" + n + "/3)"; }, bOk: "✓ اطلب تحليل في المنزل",
     dAbord: "املأ أولا: ", charge: "جاري تحميل الخريطة…", touche: "اضغط على الخريطة في مكان أخذ العينة.", cherche: "جاري البحث عن موقعك…",
     reseau: "جاري البحث عن موقعك (واي فاي، شبكة)…", ok: "✓ تم تحديد الموقع. يمكنك تحريك الدبوس.", hors: "هذا المكان خارج تونس: اضغط على الخريطة في مكان أخذ العينة.",
     refuse: "لم نجد موقعك (الموقع مرفوض لهذا الموقع). الأسهل: اكتب عنوانك بالزر الأزرق، أو اضغط على الخريطة.",
@@ -25,7 +25,7 @@
     pasOuvert: "الخدمة لم تفتح بعد. عد قريبا.", waLien: "لم يفتح واتساب؟ اضغط هنا"
   } : {
     etapes: ["1. nom et téléphone (8 chiffres)", "2. votre analyse", "3. où (carte ou adresse)"], manque: "Il manque : ", pret: "Tout est rempli : appuyez sur le bouton.",
-    b0: "Remplissez les 3 étapes (0/3)", bN: function (r, n) { return "Encore " + r + " étape" + (r > 1 ? "s" : "") + " à remplir (" + n + "/3)"; }, bOk: "✓ Demander tahlil à domicile",
+    b0: "Remplissez les étapes pour prendre rendez-vous", bN: function (r, n) { return "Encore " + r + " étape" + (r > 1 ? "s" : "") + " à remplir (" + n + "/3)"; }, bOk: "✓ Demander tahlil à domicile",
     dAbord: "Remplissez d'abord : ", charge: "Chargement de la carte…", touche: "Touchez la carte à l'endroit de la prise de sang.", cherche: "Recherche de votre position GPS…",
     reseau: "Recherche de votre position (Wi-Fi, réseau)…", ok: "✓ Position choisie. Vous pouvez encore déplacer l'épingle.", hors: "Cet endroit est hors de Tunisie : touchez la carte à l'endroit de la prise de sang.",
     refuse: "Position non trouvée (localisation refusée pour ce site). Le plus simple : écrivez votre adresse avec le bouton bleu, ou touchez la carte.",

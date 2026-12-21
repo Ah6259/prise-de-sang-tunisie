@@ -10,9 +10,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'self'">
 <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/clicvia-ds/clicvia-ds.css?v=20261221a">
-<link rel="stylesheet" href="../assets/style.css?v=20261221v">
+<link rel="stylesheet" href="../assets/style.css?v=20261221w">
 <script defer src="../assets/relation.js?v=20261221b"></script>
-<script defer src="essai.js?v=20261221q"></script>
+<script defer src="essai.js?v=20261221r"></script>
+<script defer src="../assets/un-seul-bouton.js?v=1"></script>
 </head>
 <body>
 <header class="ds-entete">
@@ -31,7 +32,7 @@
   <section id="vue-patient" class="vue">
     <form id="f" class="ds-carte" novalidate>
       <div class="avance" aria-live="polite">
-        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span id="envoyer-txt" class="envoyer-txt">Remplissez les 3 étapes ci-dessous (0/3)</span></button>
+        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span id="envoyer-txt" class="envoyer-txt">Remplissez les étapes pour prendre rendez-vous</span></button>
         <p class="avance-etat" id="avance-etat">Il manque : 1. nom et téléphone, 2. tous les combien, 3. où.</p>
       </div>
 
@@ -89,7 +90,7 @@
         </div>
       </fieldset>
       <div class="avance-bas">
-        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Remplissez les 3 étapes ci-dessus (0/3)</span></button>
+        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Remplissez les étapes pour prendre rendez-vous</span></button>
       </div>
     </form>
     <div id="suivi" class="ds-carte" hidden></div>

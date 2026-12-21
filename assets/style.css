@@ -187,3 +187,6 @@ main>.ds-badge{display:block;white-space:normal;line-height:1.4}
 .etape.clignote .num{animation-name:num-appel-orange}
 @keyframes num-appel-orange{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,#C77700 0%,transparent);transform:scale(1)}50%{box-shadow:0 0 0 7px color-mix(in srgb,#C77700 40%,transparent);transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.etape:not(.faite) .num{animation:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 35%,transparent)}}
+/* 21/12 (Ahmed) : jamais deux boutons « Demander » sur le même écran (assets/un-seul-bouton.js) */
+.avance,.avance-bas{transition:opacity .15s}
+.cache-un{visibility:hidden;opacity:0}

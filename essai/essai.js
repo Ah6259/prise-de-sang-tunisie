@@ -268,7 +268,7 @@
     ["envoyer", "envoyer-bas"].forEach(function (id) {
       var b = $(id); b.style.setProperty("--pc", Math.round(n / 3 * 100) + "%");
       b.setAttribute("aria-disabled", String(n < 3)); b.classList.toggle("pret", n === 3);
-      b.querySelector(".envoyer-txt").textContent = n === 3 ? "✓ Demander tahlil à domicile" : n === 0 ? "Remplissez les 3 étapes (0/3)" :
+      b.querySelector(".envoyer-txt").textContent = n === 3 ? "✓ Demander tahlil à domicile" : n === 0 ? "Remplissez les étapes pour prendre rendez-vous" :
         "Encore " + (3 - n) + " étape" + (n === 1 ? "s" : "") + " à remplir (" + n + "/3)";
     });
     var manque = ETAPES.filter(function (x) { return !e[x[2]]; }).map(function (x) { return x[1]; });

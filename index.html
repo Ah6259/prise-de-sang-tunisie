@@ -16,10 +16,11 @@
 <link rel="alternate" hreflang="ar" href="ar/">
 <link rel="preload" href="assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/clicvia-ds/clicvia-ds.css?v=20261221a">
-<link rel="stylesheet" href="assets/style.css?v=20261221v">
+<link rel="stylesheet" href="assets/style.css?v=20261221w">
 <script defer src="assets/reglages.js?v=20261221b"></script>
 <script defer src="assets/quartiers.js?v=20261221a"></script>
-<script defer src="assets/formulaire.js?v=20261221a"></script>
+<script defer src="assets/formulaire.js?v=20261221b"></script>
+<script defer src="assets/un-seul-bouton.js?v=1"></script>
 </head>
 <body>
 <header class="ds-entete">
@@ -53,7 +54,7 @@
     <h2 id="t-demande">Votre demande</h2>
     <form id="demande" class="ds-carte f99" data-base="" novalidate>
       <div class="avance" aria-live="polite">
-        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Remplissez les 3 étapes (0/3)</span></button>
+        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Remplissez les étapes pour prendre rendez-vous</span></button>
         <p class="avance-etat" id="avance-etat"></p>
       </div>
 
@@ -119,7 +120,7 @@
       </fieldset>
 
       <div class="avance-bas">
-        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Remplissez les 3 étapes (0/3)</span></button>
+        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Remplissez les étapes pour prendre rendez-vous</span></button>
       </div>
       <p id="demande-msg" role="status"></p>
       <p class="prudence">Le site n'enregistre rien : votre demande part directement sur WhatsApp. Frais de déplacement annoncés par l'infirmier avant la visite ; les analyses se paient au laboratoire.</p>
