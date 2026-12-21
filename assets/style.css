@@ -216,3 +216,4 @@ main>.ds-badge{display:block;white-space:normal;line-height:1.4}
 @media (max-width:440px){.ds-entete .ds-logo .ds-aide{display:none}}
 .video-page{text-align:center}
 .video-lecteur{width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;display:block;margin:var(--ds-3) auto}
+.video-texte{max-width:36em;margin:0 auto var(--ds-3);color:var(--ds-doux)}
