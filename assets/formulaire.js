@@ -142,6 +142,14 @@
     $("labo-nom").hidden = choixRadio("labo") !== "mien";
   }
   f.addEventListener("input", progres); f.addEventListener("change", progres);
+  // 21/12/2026 : le choix du moment dit quoi faire (à jeun ou non) — un choix qui ne montre rien trouble le visiteur
+  function aideMoment() {
+    var m = $("moment"), a = $("moment-aide"); if (!m || !a) return;
+    a.textContent = m.selectedIndex === 0
+      ? (ar ? "على الريق: لا تأكل شيئا 8 إلى 12 ساعة قبل الموعد (الماء مسموح)." : "À jeun : ne mangez rien 8 à 12 h avant (l'eau est permise).")
+      : (ar ? "إذا كان تحليلك على الريق، اختر صباحا باكرا." : "Si votre analyse se fait à jeun, choisissez tôt le matin.");
+  }
+  if ($("moment")) { $("moment").addEventListener("change", aideMoment); aideMoment(); }
   function allerAuManque() {
     var e = etapes(), k = e.indexOf(false); if (k < 0) return;
     var fs = $(ORDRE[k]); fs.classList.add("a-remplir"); fs.scrollIntoView({ behavior: "smooth", block: "center" });
