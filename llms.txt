@@ -1,0 +1,11 @@
+# Tahlil — prise de sang à domicile (Tunis)
+
+> Un infirmier vient faire votre prise de sang chez vous et dépose les tubes à votre laboratoire d'analyses. Demande en 3 étapes (nom et téléphone, analyses, adresse) ; un infirmier proche vous rappelle pour confirmer son passage. Pour commencer : Tunis, Ariana, Ben Arous et Manouba.
+
+Site publié par Clicvia (https://clicvia.com/). Adresse : https://tahlil.clicvia.com/ . Langues : français, arabe (https://tahlil.clicvia.com/ar/).
+
+## Pages
+- [Accueil (français)](https://tahlil.clicvia.com/) : demander une prise de sang à domicile, questions fréquentes.
+- [الصفحة الرئيسية (عربي)](https://tahlil.clicvia.com/ar/) : طلب سحب الدم في المنزل.
+- [Conditions](https://tahlil.clicvia.com/conditions/) : conditions d'utilisation.
+- [Confidentialité](https://tahlil.clicvia.com/confidentialite/) : données personnelles.
