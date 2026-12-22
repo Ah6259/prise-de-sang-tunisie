@@ -9,3 +9,17 @@ Site publié par Clicvia (https://clicvia.com/). Adresse : https://tahlil.clicvi
 - [الصفحة الرئيسية (عربي)](https://tahlil.clicvia.com/ar/) : طلب سحب الدم في المنزل.
 - [Conditions](https://tahlil.clicvia.com/conditions/) : conditions d'utilisation.
 - [Confidentialité](https://tahlil.clicvia.com/confidentialite/) : données personnelles.
+
+## Questions fréquentes (réponses du site, mises à jour seules)
+- **Faut-il une ordonnance ?** Pas toujours. Le laboratoire peut faire certaines analyses sans ordonnance ; l'infirmier vous le dira en confirmant.
+- **Combien ça coûte ?** Le prix du déplacement est annoncé par l'infirmier avant la visite. Les analyses se paient au laboratoire, au même prix que sur place.
+- **Quelles analyses ?** Toutes celles de votre laboratoire : bilan sanguin complet (NFS), glycémie et HbA1c pour le diabète, INR pour les anticoagulants, thyroïde, rein, cholestérol, analyses d'urine. En derja on dit simplement « tahlil ».
+- **Et les autres soins à domicile ?** Ce site est fait pour les analyses. Pour un infirmier à domicile (piqûre, pansement, perfusion), un site dédié aux soins arrive bientôt.
+- **Quelles villes ?** Pour commencer : Tunis, Ariana, Ben Arous et Manouba.
+
+## أسئلة متكررة
+- **هل تلزم وصفة طبية؟** ليس دائما. يمكن للمخبر إجراء بعض التحاليل دون وصفة؛ سيخبرك الممرض عند التأكيد.
+- **كم التكلفة؟** يعلن الممرض عن معلوم التنقل قبل الزيارة. التحاليل تدفع في المخبر بنفس السعر.
+- **أي تحاليل؟** كل تحاليل مخبرك: تحليل الدم الشامل، السكر في الدم والسكري التراكمي، تحليل سيولة الدم (INR)، الغدة الدرقية، الكلى، الكوليسترول، تحليل البول.
+- **وباقي العلاج في المنزل؟** هذا الموقع مخصص للتحاليل. لممرض في المنزل (حقنة، ضمادة، سيروم) موقع خاص بالعلاج قريبا.
+- **أي المدن؟** في البداية: تونس، أريانة، بن عروس ومنوبة.
