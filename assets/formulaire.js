@@ -220,6 +220,10 @@
       mode === "carte" ? T.position + " : https://maps.google.com/?q=" + posCarte.lat + "," + posCarte.lon + " (" + (precisionM ? "± " + precisionM + " m, " : "") + T.confirme + ")" : T.adresse + " : " + $("adresse").value.trim() + ", " + (q ? (ar ? q[1] : q[0]) : "") + ", " + nomG(g),
       mode === "carte" && $("precision").value.trim() ? T.precision + " : " + $("precision").value.trim() : ""
     ].filter(Boolean).join("\n");
+    // 26/12/2026 (Ahmed : « comment automatiser ça ? ») : lien de fin de message -> « Trouver le plus proche » du tableau de bord (page à code).
+    // Seulement la position ou le quartier, déjà dans le message ; ce qui suit « # » n'est jamais envoyé à un serveur.
+    if (R.SUIVI) lignes += "\n\n" + (ar ? "خاص بـ Clicvia (الأقرب)" : "Pour Clicvia (le plus proche)") + " : https://clicvia.com/tableau-bord/#" + R.SUIVI + "=" +
+      (mode === "carte" ? (+posCarte.lat).toFixed(5) + "," + (+posCarte.lon).toFixed(5) : encodeURIComponent((q ? q[0] : nomG(g)).replace(/\s+/g, "-")));
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "bouton/demande-whatsapp", title: "Demande WhatsApp", event: true });
     var msg = $("demande-msg");
     if (!R.WHATSAPP) { msg.textContent = T.pasOuvert; return; }

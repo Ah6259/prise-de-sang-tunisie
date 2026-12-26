@@ -3,5 +3,6 @@
    affiche « pas encore ouvert » au lieu d'ouvrir WhatsApp. ZONES = gouvernorats du petit essai (§ 5 de l'étude : une seule ville d'abord). */
 window.REGLAGES = {
   WHATSAPP: "21624321390",
+  SUIVI: "tahlil",   // clé de la plateforme dans « Trouver le plus proche » (tableau de bord)
   ZONES: ["tunis", "ariana", "ben-arous", "la-manouba"]
 };
