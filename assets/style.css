@@ -251,3 +251,16 @@ main>section[aria-labelledby]>h2{margin-top:0}
  .haut p{margin-bottom:var(--ds-3)}
 }
 @media (max-width:900px){[dir=rtl] .etapes li,[dir=rtl] .haut p{line-height:1.55}[dir=rtl] .etapes{gap:var(--ds-1)}}
+/*ECRAN-ENVOI-COMMUN-DEBUT*/
+.ee-boite [hidden]{display:none!important}
+.ee-oui{display:block;width:100%;min-height:56px;margin:12px 0;border-radius:14px;border:2px solid var(--ds-p);background:none;color:var(--ds-p);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+.ee-oui.ee-plein{background:var(--ds-p);color:var(--sur-p)}
+.ee-suite{margin:0 0 var(--ds-3);padding:14px;border-radius:14px;background:var(--ds-surface);border:1px solid var(--ds-ligne);line-height:1.45;font-weight:600}
+.ee-avis{padding:16px 14px;border-radius:14px;background:var(--ds-surface);border:1px solid var(--ds-ligne)}
+.ee-avis h2{font-size:1.1rem;margin:0 0 6px}
+.ee-etoiles{display:flex;justify-content:center;gap:4px}
+.ee-etoiles button{width:52px;height:52px;border:0;background:none;font-size:2.1rem;line-height:1;color:var(--ds-ligne);cursor:pointer;padding:0;-webkit-text-stroke:1px var(--ds-doux)}
+.ee-etoiles button.on{color:#F2B33D;-webkit-text-stroke:0}
+.ee-avis-suite{margin-top:10px}.ee-avis-suite textarea{width:100%;box-sizing:border-box}
+.ee-dit{margin:6px 0 0;font-weight:700;min-height:1.4em}
+/*ECRAN-ENVOI-COMMUN-FIN*/
