@@ -1,6 +1,6 @@
 # Tahlil — prise de sang à domicile (Tunis)
 
-> Vous indiquez où vous êtes (GPS ou quartier) et vous voyez, sur une carte, les infirmiers les plus proches avec leur téléphone ; vous appelez vous-même pour demander une prise de sang à domicile et le prix. Pour commencer : Tunis, Ariana, Ben Arous et Manouba.
+> Vous indiquez où vous êtes (GPS ou quartier) et vous voyez, sur une carte, les infirmiers les plus proches avec leur téléphone ; vous appelez vous-même pour demander une prise de sang à domicile et le prix. Toute la Tunisie (24 gouvernorats) ; certaines régions n'ont pas encore de professionnel.
 
 Site publié par Clicvia (https://clicvia.com/). Adresse : https://tahlil.clicvia.com/ . Langues : français, arabe (https://tahlil.clicvia.com/ar/).
 
@@ -16,7 +16,7 @@ Site publié par Clicvia (https://clicvia.com/). Adresse : https://tahlil.clicvi
 - **Quelles analyses ?** Toutes celles de votre laboratoire : bilan sanguin complet (NFS), glycémie et HbA1c pour le diabète, INR pour les anticoagulants, thyroïde, rein, cholestérol, analyses d'urine. En derja on dit simplement « tahlil ».
 - **Et les autres soins à domicile ?** Ce site est fait pour les analyses. Pour un infirmier à domicile (piqûre, pansement, perfusion), un site dédié aux soins arrive bientôt.
 - **Avez-vous vérifié ces infirmiers ?** Seulement ceux qui portent la marque « Vérifié ». Pour les autres, le numéro est public : demandez le nom et la carte professionnelle à l'arrivée.
-- **Quelles villes ?** Pour commencer : Tunis, Ariana, Ben Arous et Manouba.
+- **Quelles villes ?** Toute la Tunisie : choisissez parmi les 24 gouvernorats. Certaines régions n'ont pas encore d'infirmier ; la liste grandit chaque semaine.
 
 ## أسئلة متكررة
 - **هل تلزم وصفة طبية؟** ليس دائما. يمكن للمخبر إجراء بعض التحاليل دون وصفة؛ سيخبرك الممرض عبر الهاتف.
@@ -24,4 +24,4 @@ Site publié par Clicvia (https://clicvia.com/). Adresse : https://tahlil.clicvi
 - **أي تحاليل؟** كل تحاليل مخبرك: تحليل الدم الشامل، السكر في الدم والسكري التراكمي، تحليل سيولة الدم (INR)، الغدة الدرقية، الكلى، الكوليسترول، تحليل البول.
 - **وباقي العلاج في المنزل؟** هذا الموقع مخصص للتحاليل. لممرض في المنزل (حقنة، ضمادة، سيروم) موقع خاص بالعلاج قريبا.
 - **هل تحققتم من هؤلاء الممرضين؟** فقط من يحمل علامة «تم التحقق». أما الباقون فأرقامهم منشورة للعموم: اطلب الاسم والبطاقة المهنية عند الوصول.
-- **أي المدن؟** في البداية: تونس، أريانة، بن عروس ومنوبة.
+- **أي المدن؟** كامل تونس: اختر من بين 24 ولاية. بعض الجهات ليس فيها ممرض بعد؛ القائمة تكبر كل أسبوع.
