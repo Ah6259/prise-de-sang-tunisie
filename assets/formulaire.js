@@ -12,6 +12,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var R = window.REGLAGES || {}, Q = window.QUARTIERS || {}, ar = document.documentElement.lang === "ar";
   var BASE = f.dataset.base || "";   // chemin vers assets/ (« ../ » sur la page arabe)
+  // MODE DIRECT (31/12/2026, Ahmed) : le client donne seulement sa position, puis voit les pros proches (proches-client.js) et appelle lui-même.
+  // L'ancien parcours (nom, infos, WhatsApp) reste entier : MODE: "whatsapp" dans reglages.js.
+  var DIRECT = R.MODE === "direct" && !!window.PROCHES;
   var T = ar ? {
     etapes: ["1. الاسم والهاتف", "2. معلومات التحليل", "3. المكان (خريطة أو عنوان)"], manque: "ينقص: ", pret: "كل شيء جاهز: اضغط على الزر.",
     b0: "املأ الخطوات لأخذ موعد", bN: function (r, n) { return "بقيت " + r + " " + (r > 1 ? "خطوات" : "خطوة") + " (" + n + "/3)"; }, bOk: "✓ اطلب تحليل في المنزل",
@@ -57,6 +60,15 @@
   };
   // 21/12/2026 (moteur § 99, médecin) : chaque service remplace ses mots (titre, bouton, étapes…) par window.SERVICE_TEXTES = {fr:{…}, ar:{…}}
   var ST = (window.SERVICE_TEXTES || {})[ar ? "ar" : "fr"]; if (ST) for (var k0 in ST) T[k0] = ST[k0];
+  if (DIRECT) {
+    T.d0 = ar ? "حدد مكانك" : "Indiquez où vous êtes"; T.dOk = ar ? "اعرض الأقرب إليّ" : "Voir les plus proches";
+    T.dManque = ar ? "الخريطة أو العنوان: خطوة واحدة فقط." : "Carte ou adresse : une seule étape."; T.touche = ar ? "اضغط على مكانك في الخريطة." : "Touchez la carte à l'endroit où vous êtes.";
+    T.hors = ar ? "هذا المكان خارج تونس: اضغط على مكانك في الخريطة." : "Cet endroit est hors de Tunisie : touchez la carte à l'endroit où vous êtes.";
+  }
+  ["e1", "e2"].forEach(function (id) { $(id).hidden = DIRECT; });
+  $("e3").querySelector(".num").textContent = DIRECT ? "1" : "3";
+  [$("adresse"), $("precision")].forEach(function (c) { c.closest(".ds-champ").hidden = DIRECT; });
+  window.CHARGER_CARTE = function () { return chargerLeaflet().then(function (L) { return L; }); };
   // Étape 2 COMMUNE : les champs de #e2 marqués data-requis doivent être remplis ; ceux marqués data-libelle vont dans le message.
   function champsE2() { return Array.prototype.slice.call(document.querySelectorAll("#e2 [data-libelle], #e2 [data-requis]")).filter(function (c) { return !c.closest("[hidden]") && !c.hidden; }); }
   function valeurChamp(c) { if (c.matches("select")) return c.value ? c.options[c.selectedIndex].text : ""; if (c.matches("input,textarea")) return c.value.trim();
@@ -189,6 +201,7 @@
   // ---------- étapes et boutons ----------
   function choixRadio(nom) { var c = f.querySelector('input[name="' + nom + '"]:checked'); return c ? c.value : ""; }
   function etapes() {
+    if (DIRECT) return [true, true, mode === "carte" ? !!posCarte && confirme : mode === "adresse"];
     var e1 = $("nom").value.trim().length >= 2 && $("tel").value.replace(/\D/g, "").length === 8;
     var e2 = GENERIQUE ? champsE2().every(function (c) { return !c.hasAttribute("data-requis") || !!valeurChamp(c); }) : !!$("freq").value && !!($("jour") ? $("jour").value : 1) && !!choixRadio("ordo") && (choixRadio("labo") !== "mien" || $("labo-nom").value.trim().length >= 2);
     var e3 = mode === "carte" ? !!posCarte && confirme : mode === "adresse" && $("adresse").value.trim().length >= 4;
@@ -202,11 +215,11 @@
       $(id).classList.toggle("clignote", !e[k] && (n === 2 || e.slice(k + 1).some(Boolean)));
     });
     ["envoyer", "envoyer-bas"].forEach(function (id) {
-      var b = $(id); b.style.setProperty("--pc", Math.round(n / 3 * 100) + "%");
+      var b = $(id); b.style.setProperty("--pc", (DIRECT ? (n === 3 ? 100 : 0) : Math.round(n / 3 * 100)) + "%");
       b.setAttribute("aria-disabled", String(n < 3)); b.classList.toggle("pret", n === 3);
-      b.querySelector(".envoyer-txt").textContent = n === 3 ? T.bOk : n === 0 ? T.b0 : T.bN(3 - n, n);
+      b.querySelector(".envoyer-txt").textContent = DIRECT ? (n === 3 ? T.dOk : T.d0) : n === 3 ? T.bOk : n === 0 ? T.b0 : T.bN(3 - n, n);
     });
-    $("avance-etat").textContent = n === 3 ? T.pret : T.manque + T.etapes.map(function (x, k) { return k === 2 && mode === "carte" && posCarte && !confirme ? "3. " + T.confirmer.replace(/^✓\s*/, "") : x; }).filter(function (x, k) { return !e[k]; }).join(ar ? "، " : ", ") + ".";
+    $("avance-etat").textContent = n === 3 ? T.pret : DIRECT ? (mode === "carte" && posCarte && !confirme ? T.confirmer.replace(/^✓\s*/, "") : T.dManque) : T.manque + T.etapes.map(function (x, k) { return k === 2 && mode === "carte" && posCarte && !confirme ? "3. " + T.confirmer.replace(/^✓\s*/, "") : x; }).filter(function (x, k) { return !e[k]; }).join(ar ? "، " : ", ") + ".";
     if (!GENERIQUE) { $("rappel-info").hidden = !$("freq").value || $("freq").value === "une-fois";
     $("labo-nom").hidden = choixRadio("labo") !== "mien"; }
   }
@@ -225,7 +238,7 @@
     var champ = k === 0 ? ($("nom").value.trim().length < 2 ? $("nom") : $("tel")) : k === 1 ? (GENERIQUE ? (function (c) { return c && (c.matches("input,select,textarea") ? c : c.querySelector("input")); })(champsE2().filter(function (c) { return c.hasAttribute("data-requis") && !valeurChamp(c); })[0]) : !$("freq").value ? $("freq") : f.querySelector('input[name="ordo"]')) :
       (mode === "adresse" ? $("adresse") : mode === "carte" ? null : $("c-carte"));
     if (champ) setTimeout(function () { champ.focus({ preventScroll: true }); }, 400);
-    $("avance-etat").textContent = T.dAbord + T.etapes[k] + ".";
+    $("avance-etat").textContent = DIRECT ? T.dManque : T.dAbord + T.etapes[k] + ".";
   }
   progres();
 
@@ -235,6 +248,7 @@
     ev.preventDefault();
     if (etapes().indexOf(false) >= 0) return allerAuManque();
     var g = $("gouv").value, q = (Q[g] || [])[+$("quartier").value];
+    if (DIRECT) { window.PROCHES.afficher(mode === "carte" ? { lat: +posCarte.lat, lon: +posCarte.lon } : { lat: q[2], lon: q[3], approx: true }); return; }
     var lignes = [
       "*" + T.titre + "*",
       T.nom + " : " + $("nom").value.trim(),

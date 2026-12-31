@@ -29,10 +29,12 @@
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="preload" href="assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/clicvia-ds/clicvia-ds.css?v=20261221a">
-<link rel="stylesheet" href="assets/style.css?v=fea2dbd8"><script defer src="assets/clicvia-ds/theme.js?v=20261221a"></script>
-<script defer src="assets/reglages.js?v=20261226a"></script>
+<link rel="stylesheet" href="assets/style.css?v=fc6ddae2"><script defer src="assets/clicvia-ds/theme.js?v=20261221a"></script>
+<script defer src="assets/reglages.js?v=20261231a"></script>
 <script defer src="assets/quartiers.js?v=20261221a"></script>
-<script defer src="assets/formulaire.js?v=fea2dbd8"></script>
+<script defer src="assets/relation.js?v=fc6ddae2"></script>
+<script defer src="assets/proches-client.js?v=fc6ddae2"></script>
+<script defer src="assets/formulaire.js?v=fc6ddae2"></script>
 <script defer src="assets/un-seul-bouton.js?v=1"></script>
 <script defer src="assets/avis.js?v=1"></script>
 <script defer src="assets/partage.js?v=1"></script>
@@ -49,36 +51,36 @@
 <main>
   <section class="haut">
     <h1>Prise de sang à domicile :<br>rendez-vous facile</h1>
-    <p>Tahlil : un infirmier vient chez vous et dépose le tube à votre laboratoire.</p>
-    <a class="ds-btn ds-btn--large" href="#demande">Demander tahlil à domicile</a>
+    <p>Tahlil : trouvez un infirmier proche et appelez-le.</p>
+    <a class="ds-btn ds-btn--large" href="#demande">Trouver un infirmier</a>
   </section>
 
   <section aria-labelledby="t-comment">
     <h2 id="t-comment">Comment ça marche ?</h2>
     <ol class="etapes">
-      <li>Vous envoyez votre demande : quartier, jour, votre laboratoire.</li>
-      <li>Un infirmier proche confirme l'heure et le prix par WhatsApp.</li>
-      <li>Il prélève chez vous, puis dépose le tube au laboratoire.</li>
-      <li>Le laboratoire vous donne les résultats, comme d'habitude.</li>
+      <li>Vous indiquez où vous êtes : GPS ou quartier.</li>
+      <li>Vous voyez les infirmiers les plus proches, sur une carte.</li>
+      <li>Vous appelez vous-même celui de votre choix.</li>
+      <li>Vous convenez ensemble de la visite, du prix et du laboratoire.</li>
     </ol>
   </section>
 
   <section aria-labelledby="t-demande">
-    <h2 id="t-demande">Votre demande</h2>
+    <h2 id="t-demande">Trouver un infirmier près de vous</h2>
     <form id="demande" class="ds-carte f99" data-base="" novalidate>
       <div class="avance" aria-live="polite">
-        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Remplissez les étapes pour prendre rendez-vous</span></button>
+        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Indiquez où vous êtes</span></button>
         <p class="avance-etat" id="avance-etat"></p>
       </div>
 
-      <fieldset class="etape" id="e1"><legend><span class="num">1</span> Votre nom et téléphone</legend>
+      <fieldset class="etape" id="e1" hidden><legend><span class="num">1</span> Votre nom et téléphone</legend>
         <div class="deux">
           <div class="ds-champ"><label for="nom">Nom</label><input class="ds-entree" id="nom" autocomplete="name"></div>
           <div class="ds-champ"><label for="tel">Téléphone</label><input class="ds-entree" id="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="8 chiffres"></div>
         </div>
       </fieldset>
 
-      <fieldset class="etape" id="e2"><legend><span class="num">2</span> Votre analyse</legend>
+      <fieldset class="etape" id="e2" hidden><legend><span class="num">2</span> Votre analyse</legend>
         <div class="ligne-freq">
           <select class="ds-entree" id="freq" aria-label="Cette analyse revient" aria-describedby="rappel-info"><option value="">— revient tous les combien ? —</option><option value="une-fois">une seule fois</option><option value="1-mois">chaque mois</option><option value="3-mois">tous les 3 mois</option><option value="6-mois">tous les 6 mois</option><option value="1-an">chaque année</option></select>
           <span class="rappel-info" id="rappel-info" hidden>🔔 On vous rappelle avant la prochaine</span>
@@ -93,7 +95,7 @@
         <input class="ds-entree" id="labo-nom" hidden placeholder="Nom de votre laboratoire" aria-label="Nom de votre laboratoire">
       </fieldset>
 
-      <fieldset class="etape" id="e3"><legend><span class="num">3</span> Où faire la prise de sang ?</legend>
+      <fieldset class="etape" id="e3"><legend><span class="num">1</span> Où êtes-vous ?</legend>
         <div class="deux-choix" id="deux-choix">
           <button type="button" class="choix-carte choix-plan" id="c-carte" aria-pressed="false">
             <span class="plan"><img src="assets/carte-bouton.webp?v=2" alt="" width="640" height="400" loading="lazy">
@@ -134,10 +136,10 @@
       </fieldset>
 
       <div class="avance-bas">
-        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Remplissez les étapes pour prendre rendez-vous</span></button>
+        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">Indiquez où vous êtes</span></button>
       </div>
       <p id="demande-msg" role="status"></p>
-      <p class="prudence">Le site n'enregistre rien : votre demande part directement sur WhatsApp. Frais de déplacement annoncés par l'infirmier avant la visite ; les analyses se paient au laboratoire.</p>
+      <p class="prudence">Votre position reste dans votre téléphone : nous ne l'enregistrons pas. L'infirmier vous dit son prix au téléphone ; les analyses se paient au laboratoire.</p>
     </form>
   </section>
 
@@ -159,10 +161,11 @@
   </section>
   <section class="faq" aria-labelledby="t-faq">
     <h2 id="t-faq">Questions fréquentes</h2>
-    <details><summary>Faut-il une ordonnance ?</summary><p>Pas toujours. Le laboratoire peut faire certaines analyses sans ordonnance ; l'infirmier vous le dira en confirmant.</p></details>
-    <details><summary>Combien ça coûte ?</summary><p>Le prix du déplacement est annoncé par l'infirmier avant la visite. Les analyses se paient au laboratoire, au même prix que sur place.</p></details>
+    <details><summary>Faut-il une ordonnance ?</summary><p>Pas toujours. Le laboratoire peut faire certaines analyses sans ordonnance ; l'infirmier vous le dira au téléphone.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>L'infirmier vous dit le prix du déplacement au téléphone. Les analyses se paient au laboratoire, au même prix que sur place.</p></details>
     <details><summary>Quelles analyses ?</summary><p>Toutes celles de votre laboratoire : bilan sanguin complet (NFS), glycémie et HbA1c pour le diabète, INR pour les anticoagulants, thyroïde, rein, cholestérol, analyses d'urine. En derja on dit simplement « tahlil ».</p></details>
     <details><summary>Et les autres soins à domicile ?</summary><p>Ce site est fait pour les analyses. Pour un infirmier à domicile (piqûre, pansement, perfusion), un site dédié aux soins arrive bientôt.</p></details>
+    <details><summary>Avez-vous vérifié ces infirmiers ?</summary><p>Seulement ceux qui portent la marque « Vérifié ». Pour les autres, le numéro est public : demandez le nom et la carte professionnelle à l'arrivée.</p></details>
     <details><summary>Quelles villes ?</summary><p>Pour commencer : Tunis, Ariana, Ben Arous et Manouba.</p></details>
   </section>
 </main>

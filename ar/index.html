@@ -27,10 +27,12 @@
 <meta name="theme-color" content="#0B72B5">
 <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/clicvia-ds/clicvia-ds.css?v=20261221a">
-<link rel="stylesheet" href="../assets/style.css?v=fea2dbd8"><script defer src="../assets/clicvia-ds/theme.js?v=20261221a"></script>
-<script defer src="../assets/reglages.js?v=20261226a"></script>
+<link rel="stylesheet" href="../assets/style.css?v=fc6ddae2"><script defer src="../assets/clicvia-ds/theme.js?v=20261221a"></script>
+<script defer src="../assets/reglages.js?v=20261231a"></script>
 <script defer src="../assets/quartiers.js?v=20261221a"></script>
-<script defer src="../assets/formulaire.js?v=fea2dbd8"></script>
+<script defer src="../assets/relation.js?v=fc6ddae2"></script>
+<script defer src="../assets/proches-client.js?v=fc6ddae2"></script>
+<script defer src="../assets/formulaire.js?v=fc6ddae2"></script>
 <script defer src="../assets/un-seul-bouton.js?v=1"></script>
 <script defer src="../assets/avis.js?v=1"></script>
 <script defer src="../assets/partage.js?v=1"></script>
@@ -47,36 +49,36 @@
 <main>
   <section class="haut">
     <h1>موعد تحليل الدم<br>بسهولة، في منزلك</h1>
-    <p>ممرض يأتي إليك ويوصل العينة إلى مخبرك.</p>
-    <a class="ds-btn ds-btn--large" href="#demande">اطلب تحليل في المنزل</a>
+    <p>ابحث عن ممرض قريب واتصل به.</p>
+    <a class="ds-btn ds-btn--large" href="#demande">ابحث عن ممرض</a>
   </section>
 
   <section aria-labelledby="t-comment">
     <h2 id="t-comment">كيف تعمل الخدمة؟</h2>
     <ol class="etapes">
-      <li>ترسل طلبك: الحي، اليوم، مخبرك.</li>
-      <li>ممرض قريب يؤكد الوقت والسعر عبر واتساب.</li>
-      <li>يأخذ العينة في منزلك ثم يوصلها إلى المخبر.</li>
-      <li>المخبر يسلمك النتائج كالعادة.</li>
+      <li>تحدد مكانك: الموقع (GPS) أو الحي.</li>
+      <li>ترى أقرب الممرضين على الخريطة.</li>
+      <li>تتصل بنفسك بمن تختار.</li>
+      <li>تتفقان على الزيارة والسعر والمخبر.</li>
     </ol>
   </section>
 
   <section aria-labelledby="t-demande">
-    <h2 id="t-demande">طلبك</h2>
+    <h2 id="t-demande">ابحث عن ممرض قريب منك</h2>
     <form id="demande" class="ds-carte f99" data-base="../" novalidate>
       <div class="avance" aria-live="polite">
-        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">املأ الخطوات لأخذ موعد</span></button>
+        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">حدد مكانك</span></button>
         <p class="avance-etat" id="avance-etat"></p>
       </div>
 
-      <fieldset class="etape" id="e1"><legend><span class="num">1</span> اسمك وهاتفك</legend>
+      <fieldset class="etape" id="e1" hidden><legend><span class="num">1</span> اسمك وهاتفك</legend>
         <div class="deux">
           <div class="ds-champ"><label for="nom">الاسم</label><input class="ds-entree" id="nom" autocomplete="name"></div>
           <div class="ds-champ"><label for="tel">الهاتف</label><input class="ds-entree" id="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="8 أرقام"></div>
         </div>
       </fieldset>
 
-      <fieldset class="etape" id="e2"><legend><span class="num">2</span> تحليلك</legend>
+      <fieldset class="etape" id="e2" hidden><legend><span class="num">2</span> تحليلك</legend>
         <div class="ligne-freq">
           <select class="ds-entree" id="freq" aria-label="التحليل يتكرر" aria-describedby="rappel-info"><option value="">— كل كم يتكرر؟ —</option><option value="une-fois">مرة واحدة</option><option value="1-mois">كل شهر</option><option value="3-mois">كل 3 أشهر</option><option value="6-mois">كل 6 أشهر</option><option value="1-an">كل سنة</option></select>
           <span class="rappel-info" id="rappel-info" hidden>🔔 نذكّرك قبل التحليل القادم</span>
@@ -91,7 +93,7 @@
         <input class="ds-entree" id="labo-nom" hidden placeholder="اسم مخبرك" aria-label="اسم مخبرك">
       </fieldset>
 
-      <fieldset class="etape" id="e3"><legend><span class="num">3</span> أين نأخذ العينة؟</legend>
+      <fieldset class="etape" id="e3"><legend><span class="num">1</span> أين أنت؟</legend>
         <div class="deux-choix" id="deux-choix">
           <button type="button" class="choix-carte choix-plan" id="c-carte" aria-pressed="false">
             <span class="plan"><img src="../assets/carte-bouton.webp?v=2" alt="" width="640" height="400" loading="lazy">
@@ -132,10 +134,10 @@
       </fieldset>
 
       <div class="avance-bas">
-        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">املأ الخطوات لأخذ موعد</span></button>
+        <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">حدد مكانك</span></button>
       </div>
       <p id="demande-msg" role="status"></p>
-      <p class="prudence">الموقع لا يحفظ شيئا: طلبك يرسل مباشرة عبر واتساب. يعلن الممرض عن مصاريف التنقل قبل الزيارة؛ وتدفع التحاليل في المخبر.</p>
+      <p class="prudence">موقعك يبقى في هاتفك: لا نسجله. يخبرك الممرض بالسعر عبر الهاتف؛ وتدفع التحاليل في المخبر.</p>
     </form>
   </section>
 
@@ -157,10 +159,11 @@
   </section>
   <section class="faq" aria-labelledby="t-faq">
     <h2 id="t-faq">أسئلة متكررة</h2>
-    <details><summary>هل تلزم وصفة طبية؟</summary><p>ليس دائما. يمكن للمخبر إجراء بعض التحاليل دون وصفة؛ سيخبرك الممرض عند التأكيد.</p></details>
-    <details><summary>كم التكلفة؟</summary><p>يعلن الممرض عن معلوم التنقل قبل الزيارة. التحاليل تدفع في المخبر بنفس السعر.</p></details>
+    <details><summary>هل تلزم وصفة طبية؟</summary><p>ليس دائما. يمكن للمخبر إجراء بعض التحاليل دون وصفة؛ سيخبرك الممرض عبر الهاتف.</p></details>
+    <details><summary>كم التكلفة؟</summary><p>يخبرك الممرض بمعلوم التنقل عبر الهاتف. التحاليل تدفع في المخبر بنفس السعر.</p></details>
     <details><summary>أي تحاليل؟</summary><p>كل تحاليل مخبرك: تحليل الدم الشامل، السكر في الدم والسكري التراكمي، تحليل سيولة الدم (INR)، الغدة الدرقية، الكلى، الكوليسترول، تحليل البول.</p></details>
     <details><summary>وباقي العلاج في المنزل؟</summary><p>هذا الموقع مخصص للتحاليل. لممرض في المنزل (حقنة، ضمادة، سيروم) موقع خاص بالعلاج قريبا.</p></details>
+    <details><summary>هل تحققتم من هؤلاء الممرضين؟</summary><p>فقط من يحمل علامة «تم التحقق». أما الباقون فأرقامهم منشورة للعموم: اطلب الاسم والبطاقة المهنية عند الوصول.</p></details>
     <details><summary>أي المدن؟</summary><p>في البداية: تونس، أريانة، بن عروس ومنوبة.</p></details>
   </section>
 </main>

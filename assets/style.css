@@ -263,4 +263,26 @@ main>section[aria-labelledby]>h2{margin-top:0}
 .ee-etoiles button.on{color:#F2B33D;-webkit-text-stroke:0}
 .ee-avis-suite{margin-top:10px}.ee-avis-suite textarea{width:100%;box-sizing:border-box}
 .ee-dit{margin:6px 0 0;font-weight:700;min-height:1.4em}
+.f99 .etape[hidden]{display:none!important}
+.proches{margin:var(--ds-4) 0;scroll-margin-top:72px}
+.proches h2{margin:0 0 var(--ds-2);outline:0}
+.pr-conseil{margin:0 0 var(--ds-3);font-weight:600;line-height:1.45}
+.pr-loin{margin:0 0 var(--ds-3);padding:10px 12px;border-radius:12px;border:1px solid var(--ds-ligne-forte);font-weight:700}
+.pr-liste{list-style:none;margin:var(--ds-3) 0;padding:0;display:grid;gap:10px}
+.pr-fiche{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--ds-surface);border:1px solid var(--ds-ligne)}
+.pr-num,.pr-repere{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#0B72B5;color:#fff;font-weight:800;font-size:.95rem}
+.pr-repere.leaflet-marker-icon{display:flex;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);box-sizing:border-box}
+.pr-texte{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere;line-height:1.35}
+.pr-lieu{font-size:var(--ds-t-sm);color:var(--ds-doux)}.pr-lieu b{color:var(--ds-encre)}
+.pr-marque{justify-self:start;padding:2px 8px;border-radius:999px;border:1px solid var(--p);color:var(--p-fonce);font-size:.8rem;font-weight:700}
+.pr-marque.pr-ok{background:var(--p);color:var(--sur-p)}
+.pr-appel{display:grid;justify-items:center;align-content:center;min-height:52px;min-width:104px;padding:6px 10px;border-radius:12px;background:var(--p);color:var(--sur-p)!important;text-decoration:none;font-weight:800}
+.pr-tel{font-size:.85rem;font-weight:600;white-space:nowrap}
+.pr-plus{width:100%}.pr-plus[hidden]{display:none!important}
+.pr-info{margin:6px 0 0;font-weight:700}.pr-info:empty{display:none}
+.pr-note{margin:8px 0 0;font-size:var(--ds-t-sm);color:var(--ds-doux)}
+.pr-urgence{margin:0 0 var(--ds-2)}
+.pr-urgence a,.pr-probleme{color:var(--p-fonce)}
+.pr-urgence a{font-weight:800}
+.pr-probleme{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 /*ECRAN-ENVOI-COMMUN-FIN*/
