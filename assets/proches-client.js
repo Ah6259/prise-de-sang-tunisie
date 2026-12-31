@@ -2,7 +2,9 @@
 /* MODE DIRECT (31/12/2026, Ahmed : « dès que le client met son adresse, il a la liste des fournisseurs les plus proches ; c'est à lui de les
    appeler, sans WhatsApp ») : carte + liste triée par distance, bouton « Appeler ». La position du client reste dans son téléphone.
    Listes en cases de 0,25° (listes_proches.py) : seules les cases proches sont téléchargées, jamais toute la base.
-   Fiche = [id, nom, lat, lon, téléphone 8 chiffres, lieu, à domicile dit par la fiche 0|1, vérifié par nous 0|1]. */
+   Fiche = [id, nom, lat, lon, téléphone 8 chiffres, lieu, à domicile dit par la fiche 0|1, vérifié par nous 0|1, position = zone 0|1].
+   REGLAGES.SERVEUR (liste PRIVÉE, ex. eau) : la page demande les plus proches à https://proches.clicvia.com avec une position arrondie (~1 km) ; aucune
+   liste n'est dans le site (Ahmed, 31/12/2026 : « on ne donne pas notre base de données »). */
 (function () {
   "use strict";
   var ar = document.documentElement.lang === "ar", R = window.REGLAGES || {}, S = R.SUIVI || "";
@@ -20,6 +22,19 @@
     loin: "Personne à moins de 30 km. Voici les plus proches :", charge: "Recherche…", rate: "La liste n'a pas pu se charger. Vérifiez votre connexion, puis réessayez.",
     note: "Numéros professionnels publics. Les personnes sans la marque « Vérifié » n'ont pas été contrôlées par nous.", carte: "À l'arrivée, demandez le nom et la carte professionnelle.", urgence: "Urgence ? Appelez le", probleme: "Signaler un problème", approx: "Distance calculée depuis le centre du quartier."
   };
+  if (S === "eau") {
+    T.confirme = ar ? "عند الاتصال، اسأل عن الماء المتوفر والسعر والتوصيل." : "Au téléphone, demandez l'eau disponible, le prix et la livraison.";
+    T.domicile = ar ? "يوصل إلى المنزل" : "Livre à domicile";
+  }
+  T.vide = ar ? "لا يوجد بعد مزود في هذه المنطقة. جرّب حيا آخر." : "Pas encore de fournisseur dans cette zone. Essayez un autre endroit.";
+  T.trop = ar ? "عمليات بحث كثيرة. أعد المحاولة بعد دقيقة." : "Trop de recherches. Réessayez dans une minute.";
+  T.environ = ar ? "حوالي " : "environ ";
+  function demander(pos, n) {
+    var a = function (x) { return Math.round(x * 100) / 100; };
+    return fetch(R.SERVEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ service: S, la: a(pos.lat), lo: a(pos.lon), n: n }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status === 429 ? "trop" : "reseau"); return r.json(); });
+  }
+  function dire(x) { return x && x.message === "trop" ? T.trop : T.rate; }
   function compter(p, t) { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "bouton/" + p, title: t, event: true }); }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; if (t === "button") e.type = "button"; return e; }
   function km(a, b) { return window.Relation.distanceKm(a, b); }
@@ -33,6 +48,12 @@
   var index = null, etat = null, numero = 0;
   /** Charge les cases dans l'ordre jusqu'à être sûr d'avoir les n plus proches. */
   function chercher(e, n) {
+    if (R.SERVEUR) return demander(e.pos, n).then(function (d) {
+      e.suite = d.suite;
+      d.pros.forEach(function (x) { if (!e.trouves.some(function (t) { return t.x[0] === x[0]; })) e.trouves.push({ x: x, km: km(e.pos, { lat: x[2], lon: x[3] }) }); });
+      if (n <= PAS) e.trouves.sort(function (a, b) { return a.km - b.km; });   // la suite s'ajoute à la fin : l'ordre déjà lu ne bouge pas
+      return e;
+    });
     function suite() {
       e.trouves.sort(function (a, b) { return a.km - b.km; });
       if (!e.cases.length || (e.trouves.length >= n && e.trouves[n - 1].km <= e.cases[0].km)) return Promise.resolve(e);
@@ -53,7 +74,7 @@
     var x = r.x, li = el("li", "pr-fiche"), t = el("div", "pr-texte");
     li.appendChild(el("span", "pr-num", String(i + 1)));
     var nom = el("strong"); nom.appendChild(el("bdi", "", x[1])); t.appendChild(nom);
-    var lieu = el("span", "pr-lieu"), d = el("b", "", dist(r.km)), l = el("bdi", "", x[5]); lieu.appendChild(d); lieu.appendChild(document.createTextNode(" · ")); lieu.appendChild(l); t.appendChild(lieu);
+    var lieu = el("span", "pr-lieu"), d = el("b", "", (x[8] ? T.environ : "") + dist(r.km)), l = el("bdi", "", x[5]); lieu.appendChild(d); lieu.appendChild(document.createTextNode(" · ")); lieu.appendChild(l); t.appendChild(lieu);
     if (x[7]) t.appendChild(el("span", "pr-marque pr-ok", T.verifie));
     if (x[6]) t.appendChild(el("span", "pr-marque", T.domicile));
     li.appendChild(t);
@@ -68,20 +89,21 @@
       z.innerHTML = ""; var h = el("h2", "", T.titre); h.tabIndex = -1; z.appendChild(h);
       if (S !== "eau") { var u = z.appendChild(el("p", "pr-urgence", T.urgence + " ")), ua = u.appendChild(el("a", "", "190 (SAMU)")); ua.href = "tel:190"; ua.dir = "ltr"; }
       z.appendChild(el("p", "pr-conseil", T.confirme + " " + T.suivant));
-      if (L.length && L[0].km > LOIN) z.appendChild(el("p", "pr-loin", T.loin));
+      if (!L.length) { z.appendChild(el("p", "pr-loin", T.vide)); z.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); return; }
+      if (L[0].km > LOIN) z.appendChild(el("p", "pr-loin", T.loin));
       e.boite = z.appendChild(el("div", "carte-position pr-carte")); e.boite.dir = "ltr"; e.boite.setAttribute("role", "application"); e.boite.setAttribute("aria-label", T.titre);
       e.liste = z.appendChild(el("ol", "pr-liste"));
       e.plus = z.appendChild(el("button", "ds-btn ds-btn--2 pr-plus", T.plus));
-      e.plus.onclick = function () { e.plus.disabled = true; chercher(e, e.n + PAS).then(function () { e.n += PAS; dessiner(e); }, function () { e.info.textContent = T.rate; }).then(function () { e.plus.disabled = false; }); };
+      e.plus.onclick = function () { e.plus.disabled = true; chercher(e, e.n + PAS).then(function () { e.n += PAS; dessiner(e); }, function (x) { e.info.textContent = dire(x); }).then(function () { e.plus.disabled = false; }); };
       e.info = z.appendChild(el("p", "pr-info")); e.info.setAttribute("role", "status");
       if (S !== "eau") z.appendChild(el("p", "pr-note", T.carte));
       z.appendChild(el("p", "pr-note", T.note + (e.pos.approx ? " " + T.approx : "")));
-      var p = z.appendChild(el("a", "pr-probleme", T.probleme)); p.href = "#t-avis";
+      var p = z.appendChild(el("a", "pr-probleme", T.probleme)); p.href = R.PROBLEME || "#t-avis";
       p.addEventListener("click", function () { compter("probleme-" + S, "Signaler un problème"); });
       z.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true });
     }
     for (var i = e.liste.children.length; i < L.length; i++) e.liste.appendChild(ligne(L[i], i));
-    e.info.textContent = ""; e.plus.hidden = !e.cases.length && e.trouves.length <= e.n;
+    e.info.textContent = ""; e.plus.hidden = R.SERVEUR ? !e.suite : !e.cases.length && e.trouves.length <= e.n;
     window.CHARGER_CARTE().then(function (C) {
       if (e.no !== numero) return;
       if (!e.carte) {
@@ -103,11 +125,11 @@
     var no = ++numero, msg = document.getElementById("demande-msg"); msg.textContent = T.charge;
     if (etat && etat.carte) etat.carte.remove();
     etat = null;
-    return (index ? Promise.resolve(index) : lire("index")).then(function (x) {
+    return (index || R.SERVEUR ? Promise.resolve(index || []) : lire("index")).then(function (x) {
       index = x;
       return chercher({ no: no, pos: pos, n: PAS, trouves: [], cases: x.map(function (k) { return { k: k, km: kmCase(pos, k) }; }).sort(function (a, b) { return a.km - b.km; }) }, PAS);
     }).then(function (e) { if (no !== numero) return; etat = e; msg.textContent = ""; dessiner(e, true); compter("recherche-" + S, "Recherche des plus proches"); },
-      function () { if (no === numero) msg.textContent = T.rate; });
+      function (x) { if (no === numero) msg.textContent = dire(x); });
   }
   window.PROCHES = { afficher: afficher };
 })();
